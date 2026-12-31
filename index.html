@@ -1,190 +1,726 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMART-AI</title><style>
+<title>SMART-AI 2.0 | Future Intelligence</title>
+
+<style>
+:root {
+    --bg: #080d19;
+    --panel: #101a2d;
+    --panel2: #14223a;
+    --blue: #318bff;
+    --purple: #8055ff;
+    --text: #f1f5ff;
+    --muted: #91a3bd;
+    --border: rgba(255,255,255,.09);
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
-    background: #080d1b;
+}
+
+button, textarea {
+    font-family: inherit;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #0b1323;
+    border-right: 1px solid var(--border);
+    padding: 23px 16px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.new-chat {
+    width: 100%;
+    padding: 13px;
+    margin: 30px 0 22px;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    color: white;
+    background: rgba(49,139,255,.12);
+    cursor: pointer;
+}
+
+.nav-title {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 22px 8px 10px;
+}
+
+.nav-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #c7d5ea;
+    cursor: pointer;
+    margin: 3px 0;
+    font-size: 13px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: rgba(49,139,255,.16);
     color: white;
 }
 
-header {
-    background: #111a30;
-    padding: 20px;
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 65px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+
+.online {
+    color: #45dfa0;
+    font-size: 12px;
+}
+
+.content {
+    width: 100%;
+    max-width: 1050px;
+    padding: 30px 22px;
+    margin: auto;
+    flex: 1;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
     text-align: center;
-    border-bottom: 1px solid #263653;
+    margin: 45px 0 35px;
 }
 
-header h1 {
-    color: #00d9ff;
-    margin: 0;
-    letter-spacing: 3px;
+.icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    font-size: 30px;
+    background: linear-gradient(135deg,var(--blue),var(--purple));
+    box-shadow: 0 0 30px rgba(49,139,255,.3);
 }
 
-header p {
-    color: #aab7d0;
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
 }
 
-.container {
-    max-width: 850px;
-    margin: 30px auto;
-    padding: 15px;
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
 }
 
-.welcome {
-    text-align: center;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 14px;
+}
+
+.card {
+    background: linear-gradient(145deg,#14233b,#0e182a);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.card:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+}
+
+.card-icon {
+    font-size: 26px;
+}
+
+.card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.page-title {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.page-description {
+    color: var(--muted);
     margin-bottom: 25px;
+    line-height: 1.6;
 }
 
-.welcome h2 {
-    font-size: 28px;
-}
-
-.welcome span {
-    color: #00d9ff;
-}
-
-.chat-box {
-    background: #111a30;
-    border: 1px solid #263653;
-    border-radius: 16px;
-    padding: 20px;
-}
-
-#messages {
-    height: 350px;
+.chat-area {
+    min-height: 280px;
+    max-height: 55vh;
     overflow-y: auto;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .message {
-    padding: 12px;
-    margin: 12px 0;
-    border-radius: 10px;
-    line-height: 1.5;
+    padding: 15px 18px;
+    border-radius: 14px;
+    margin: 13px 0;
+    line-height: 1.7;
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
 .user {
-    background: #183c55;
-    text-align: right;
+    background: #183a65;
+    margin-left: auto;
+    max-width: 85%;
 }
 
 .bot {
-    background: #202b45;
-    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    max-width: 95%;
 }
 
-.input-area {
+.composer {
     display: flex;
     gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 15px;
 }
 
-input {
+.composer textarea {
     flex: 1;
     min-width: 0;
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid #263653;
-    background: #080d1b;
+    resize: none;
+    background: transparent;
     color: white;
+    border: none;
     outline: none;
+    padding: 10px;
+    font-size: 15px;
 }
 
-button {
-    padding: 14px 20px;
-    background: #00d9ff;
-    color: #080d1b;
-    border: none;
+.send {
+    border: 0;
+    background: var(--blue);
+    color: white;
     border-radius: 10px;
-    font-weight: bold;
+    padding: 12px 18px;
     cursor: pointer;
 }
 
-button:hover {
-    background: #00a9cc;
+.send:disabled {
+    opacity: .5;
 }
 
-footer {
-    text-align: center;
+.tool-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
     padding: 25px;
-    color: #8493ad;
-    font-size: 13px;
+    border-radius: 15px;
+    line-height: 1.8;
 }
 
-.status {
-    color: #00d9ff;
+.tool-panel input,
+.tool-panel select {
+    width: 100%;
+    padding: 13px;
+    background: #0a1425;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: white;
+    margin: 10px 0;
+}
+
+.primary-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 16px;
+    background: #0b1526;
+    border-radius: 10px;
+    white-space: pre-wrap;
+}
+
+.footer {
     text-align: center;
-    font-size: 13px;
-    margin-top: 15px;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 15px;
 }
 
-@media(max-width: 500px) {
-    .input-area {
-        flex-direction: column;
+@media(max-width:750px) {
+    .sidebar {
+        width: 190px;
+        padding: 15px 9px;
     }
 
-    button {
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
         width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 13px;
+    }
+
+    .sidebar .subtitle,
+    .sidebar .new-chat,
+    .nav-title {
+        display: none;
+    }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+        margin-top: 12px;
+    }
+
+    .nav-btn {
+        width: auto;
+        white-space: nowrap;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 20px 14px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .hero {
+        margin-top: 25px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
     }
 }
-</style></head><body><header>
-    <h1>SMART-AI</h1>
-    <p>Your Intelligent Digital Assistant</p>
-</header><div class="container"><div class="welcome">
-    <h2>Welcome to <span>Smart-AI</span></h2>
-    <p>Your ideas. Your questions. One intelligent platform.</p>
-</div>
+</style>
+</head>
 
-<div class="chat-box">
+<body>
 
-    <div id="messages">
+<div class="app">
+
+<aside class="sidebar">
+
+    <div class="logo">SMART<span>-AI</span></div>
+    <div class="subtitle">NEXT GENERATION INTELLIGENCE</div>
+
+    <button class="new-chat" onclick="newChat()">
+        ＋ New conversation
+    </button>
+
+    <div class="nav-title">MAIN MENU</div>
+
+    <nav>
+        <button class="nav-btn active" onclick="showPage('home',this)">⌂ Home</button>
+        <button class="nav-btn" onclick="showPage('chat',this)">✦ AI Chat</button>
+        <button class="nav-btn" onclick="showPage('image',this)">🎨 Image Studio</button>
+        <button class="nav-btn" onclick="showPage('video',this)">🎬 Video Studio</button>
+        <button class="nav-btn" onclick="showPage('voice',this)">🎙️ Voice Studio</button>
+        <button class="nav-btn" onclick="showPage('code',this)">💻 Coding Lab</button>
+        <button class="nav-btn" onclick="showPage('research',this)">🔬 Research</button>
+        <button class="nav-btn" onclick="showPage('docs',this)">📄 Documents</button>
+        <button class="nav-btn" onclick="showPage('world',this)">🌍 World Intelligence</button>
+        <button class="nav-btn" onclick="showPage('learn',this)">📚 Learning Centre</button>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <strong id="topTitle">SMART-AI Dashboard</strong>
+    <span class="online">● System Online</span>
+</header>
+
+<div class="content">
+
+<section class="page active" id="home">
+
+    <div class="hero">
+        <div class="icon">✦</div>
+        <h1>Welcome to SMART-AI</h1>
+        <p>Your ideas. Your questions. Your imagination.<br>
+        One intelligent ecosystem.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card" onclick="showPage('chat')">
+            <div class="card-icon">🧠</div>
+            <h3>AI Chat</h3>
+            <p>Think, ask questions and explore ideas.</p>
+        </div>
+
+        <div class="card" onclick="showPage('image')">
+            <div class="card-icon">🎨</div>
+            <h3>Image Studio</h3>
+            <p>Explore AI-powered image creation.</p>
+        </div>
+
+        <div class="card" onclick="showPage('video')">
+            <div class="card-icon">🎬</div>
+            <h3>Video Studio</h3>
+            <p>Explore video creation from ideas and pictures.</p>
+        </div>
+
+        <div class="card" onclick="showPage('voice')">
+            <div class="card-icon">🎙️</div>
+            <h3>Voice Studio</h3>
+            <p>Discover voice and audio tools.</p>
+        </div>
+
+        <div class="card" onclick="showPage('code')">
+            <div class="card-icon">💻</div>
+            <h3>Coding Lab</h3>
+            <p>Build and understand software.</p>
+        </div>
+
+        <div class="card" onclick="showPage('research')">
+            <div class="card-icon">🔬</div>
+            <h3>Research Centre</h3>
+            <p>Explore knowledge and ideas.</p>
+        </div>
+
+        <div class="card" onclick="showPage('docs')">
+            <div class="card-icon">📄</div>
+            <h3>Document Studio</h3>
+            <p>Work with documents and writing.</p>
+        </div>
+
+        <div class="card" onclick="showPage('world')">
+            <div class="card-icon">🌍</div>
+            <h3>World Intelligence</h3>
+            <p>Explore time zones around the world.</p>
+        </div>
+
+        <div class="card" onclick="showPage('learn')">
+            <div class="card-icon">📚</div>
+            <h3>Learning Centre</h3>
+            <p>Learn, practise and discover.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="page" id="chat">
+
+    <h2 class="page-title">✦ SMART-AI Chat</h2>
+    <p class="page-description">Your intelligent conversation space.</p>
+
+    <div class="chat-area" id="messages">
         <div class="message bot">
-            <b>Smart-AI:</b><br>
-            Hello! Welcome to Smart-AI.
-            How can I help you today?
+            Smart-AI: Welcome! What would you like to explore today?
         </div>
     </div>
 
-    <div class="input-area">
-        <input
-            type="text"
-            id="userInput"
-            placeholder="Ask Smart-AI anything..."
-        >
+    <div class="composer">
+        <textarea id="userInput" rows="1"
+        placeholder="Ask Smart-AI anything..."></textarea>
 
-        <button onclick="sendMessage()">Send</button>
+        <button class="send" id="sendButton"
+        onclick="sendMessage()">Send ↑</button>
     </div>
 
-    <div class="status">
-        ● Smart-AI Interface Online
+</section>
+
+<section class="page" id="image">
+    <h2 class="page-title">🎨 Image Studio</h2>
+    <p class="page-description">Your creative image workspace.</p>
+
+    <div class="tool-panel">
+        <h3>AI Image Creation</h3>
+        <p>Describe the image you want SMART-AI to create.</p>
+        <input id="imagePrompt" placeholder="Describe your image idea...">
+        <button class="primary-btn" onclick="comingSoon('Image generation')">
+            Create Image
+        </button>
+        <div class="result" id="imageResult">
+            Image generation integration is coming next.
+        </div>
     </div>
+</section>
+
+<section class="page" id="video">
+    <h2 class="page-title">🎬 Video Studio</h2>
+    <p class="page-description">Turn imagination into moving stories.</p>
+
+    <div class="tool-panel">
+        <h3>AI Video Creator</h3>
+        <p>Describe the video you want to create.</p>
+        <input id="videoPrompt" placeholder="Describe your video idea...">
+        <button class="primary-btn" onclick="comingSoon('Video generation')">
+            Create Video
+        </button>
+        <div class="result">
+            Video generation integration is coming next.
+            Image-to-video support is part of our roadmap.
+        </div>
+    </div>
+</section>
+
+<section class="page" id="voice">
+    <h2 class="page-title">🎙️ Voice Studio</h2>
+    <p class="page-description">Explore voice-powered intelligence.</p>
+
+    <div class="tool-panel">
+        <h3>Voice Workspace</h3>
+        <p>Voice input and spoken AI responses will be connected here.</p>
+        <button class="primary-btn" onclick="comingSoon('Voice tools')">
+            Explore Voice AI
+        </button>
+    </div>
+</section>
+
+<section class="page" id="code">
+    <h2 class="page-title">💻 Coding Lab</h2>
+    <p class="page-description">Build, understand and improve software.</p>
+
+    <div class="tool-panel">
+        <h3>Ask the Coding Assistant</h3>
+        <p>Ask SMART-AI to help you write or understand code.</p>
+        <button class="primary-btn" onclick="openChatWith('Help me with a coding project.')">
+            Start Coding
+        </button>
+    </div>
+</section>
+
+<section class="page" id="research">
+    <h2 class="page-title">🔬 Research Centre</h2>
+    <p class="page-description">Explore information and develop ideas.</p>
+-panel">
+        <h3>Research Assistant</h3>
+        <p>Start a research conversation with SMART-AI.</p>
+        <button class="primary-btn" onclick="openChatWith('Help me research a topic.')">
+            Start Research
+        </button>
+    </div>
+</section>
+
+<section class="page" id="docs">
+    <h2 class="page-title">📄 Document Studio</h2>
+    <p class="page-description">Your writing and document workspace.</p>
+    <div class="tool-panel">
+        <h3>Document Assistant</h3>
+        <p>Create and understand documents with AI assistance.</p>
+        <button class="primary-btn" onclick="openChatWith('Help me create a document.')">
+            Start a Document
+        </button>
+    </div>
+</section>
+
+<section class="page" id="world">
+    <h2 class="page-title">🌍 World Intelligence</h2>
+    <p class="page-description">Check the current time in cities worldwide.</p>
+    <div class="tool-panel">
+        <h3>Global Clock</h3>
+        <input id="cityInput" placeholder="Example: London, Tokyo, New York">
+        <button class="primary-btn" onclick="checkWorldTime()">Check Local Time</button>
+        <div class="result" id="worldResult">Your worldwide clock will appear here.</div>
+    </div>
+</section>
+
+<section class="page" id="learn">
+    <h2 class="page-title">📚 Learning Centre</h2>
+    <p class="page-description">Discover new knowledge and improve your skills.</p>
+    <div class="tool-panel">
+        <h3>Personal AI Tutor</h3>
+        <p>Ask SMART-AI to teach you a subject.</p>
+        <button class="primary-btn" onclick="openChatWith('Act as my tutor and teach me a subject.')">
+            Start Learning
+        </button>
+    </div>
+</section>
 
 </div>
 
-</div><footer>
-    © 2026 SMART-AI. All rights reserved.
-</footer><script>
+<footer class="footer">
+    SMART-AI 2.0 · Building a smarter generation.
+</footer>
+
+</main>
+</div>
+
+<script>
+function showPage(id, button) {
+    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+    document.getElementById(id)?.classList.add("active");
+
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+    if (button) button.classList.add("active");
+
+    document.getElementById("topTitle").textContent = id.toUpperCase();
+}
+
+function comingSoon(feature) {
+    alert(feature + " will be connected in a future development stage.");
+}
+
+function openChatWith(prompt) {
+    showPage("chat");
+    document.getElementById("userInput").value = prompt;
+}
+
+function newChat() {
+    document.getElementById("messages").innerHTML =
+        '<div class="message bot">Smart-AI: Welcome! What would you like to explore today?</div>';
+    showPage("chat");
+}
+
+const timeZones = {
+    "lagos":"Africa/Lagos",
+    "nigeria":"Africa/Lagos",
+    "london":"Europe/London",
+    "new york":"America/New_York",
+    "tokyo":"Asia/Tokyo",
+    "japan":"Asia/Tokyo",
+    "dubai":"Asia/Dubai",
+    "india":"Asia/Kolkata",
+    "paris":"Europe/Paris",
+    "berlin":"Europe/Berlin",
+    "sydney":"Australia/Sydney",
+    "accra":"Africa/Accra",
+    "nairobi":"Africa/Nairobi",
+    "cairo":"Africa/Cairo",
+    "singapore":"Asia/Singapore"
+};
+
+function checkWorldTime() {
+    const city = document.getElementById("cityInput").value.trim().toLowerCase();
+    const result = document.getElementById("worldResult");
+    const zone = timeZones[city];
+
+    if (!zone) {
+        result.textContent = "Location not found. Try London, Tokyo, Lagos or Dubai.";
+        return;
+    }
+
+    const now = new Date();
+
+    result.textContent =
+        "🌍 " + city.toUpperCase() +
+        "\n🕒 " + new Intl.DateTimeFormat("en-GB", {
+            timeZone: zone,
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        }).format(now) +
+        "\n📅 " + new Intl.DateTimeFormat("en-GB", {
+            timeZone: zone,
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }).format(now);
+}
 
 async function sendMessage() {
     const input = document.getElementById("userInput");
     const messages = document.getElementById("messages");
+    const button = document.getElementById("sendButton");
     const text = input.value.trim();
 
-    if (!text) return;
+    if (!text || button.disabled) return;
 
     const userMessage = document.createElement("div");
     userMessage.className = "message user";
-    userMessage.textContent = "You: " + text;
+    userMessage.textContent = text;
     messages.appendChild(userMessage);
 
     input.value = "";
+    button.disabled = true;
 
     const botMessage = document.createElement("div");
     botMessage.className = "message bot";
@@ -194,19 +730,13 @@ async function sendMessage() {
     try {
         const response = await fetch("/api/chat", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ message: text })
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({message:text})
         });
 
         if (!response.ok) {
             const data = await response.json();
             throw new Error(data.error || "Request failed");
-        }
-
-        if (!response.body) {
-            throw new Error("Streaming is unavailable.");
         }
 
         const reader = response.body.getReader();
@@ -216,9 +746,7 @@ async function sendMessage() {
         let reply = "";
 
         function processEvent(event) {
-            const lines = event.split(/\r?\n/);
-
-            for (const line of lines) {
+            for (const line of event.split(/\r?\n/)) {
                 if (!line.startsWith("data:")) continue;
 
                 const json = line.slice(5).trim();
@@ -226,8 +754,7 @@ async function sendMessage() {
 
                 try {
                     const data = JSON.parse(json);
-                    const parts =
-                        data.candidates?.[0]?.content?.parts || [];
+                    const parts = data.candidates?.[0]?.content?.parts || [];
 
                     for (const part of parts) {
                         if (part.text) {
@@ -236,51 +763,46 @@ async function sendMessage() {
                         }
                     }
                 } catch (error) {
-                    console.log("Stream event:", error);
+                    console.log(error);
                 }
             }
         }
 
         while (true) {
-            const { value, done } = await reader.read();
-
+            const {value, done} = await reader.read();
             if (done) break;
 
-            buffer += decoder.decode(value, { stream: true });
-
+            buffer += decoder.decode(value, {stream:true});
             const events = buffer.split(/\r?\n\r?\n/);
             buffer = events.pop();
 
-            for (const event of events) {
-                processEvent(event);
-            }
-
+            events.forEach(processEvent);
             messages.scrollTop = messages.scrollHeight;
         }
 
         buffer += decoder.decode();
-
-        if (buffer.trim()) {
-            processEvent(buffer);
-        }
+        if (buffer.trim()) processEvent(buffer);
 
         if (!reply) {
-            botMessage.textContent =
-                "Smart-AI: The server returned no readable response.";
+            botMessage.textContent = "Smart-AI: No readable response received.";
         }
 
     } catch (error) {
         botMessage.textContent = "Smart-AI: " + error.message;
+    } finally {
+        button.disabled = false;
+        messages.scrollTop = messages.scrollHeight;
+        input.focus();
     }
-
-    messages.scrollTop = messages.scrollHeight;
-        }
+}
 
 document.getElementById("userInput").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
         sendMessage();
     }
 });
+</script>
 
-</script></body>
+</body>
 </html>
