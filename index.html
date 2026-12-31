@@ -1,102 +1,216 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart-AI</title>
+<title>SMART-AI</title><style>
+* {
+    box-sizing: border-box;
+}
 
-<style>
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #0b1020;
+    background: #080d1b;
     color: white;
 }
 
 header {
+    background: #111a30;
     padding: 20px;
     text-align: center;
-    background: #151d35;
+    border-bottom: 1px solid #263653;
 }
 
 header h1 {
     color: #00d9ff;
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #aab7d0;
 }
 
 .container {
-    max-width: 700px;
-    margin: 40px auto;
-    padding: 20px;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.welcome {
     text-align: center;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+}
+
+.welcome span {
+    color: #00d9ff;
 }
 
 .chat-box {
-    background: #151d35;
+    background: #111a30;
+    border: 1px solid #263653;
+    border-radius: 16px;
     padding: 20px;
-    border-radius: 15px;
 }
 
 #messages {
-    min-height: 200px;
-    text-align: left;
+    height: 350px;
+    overflow-y: auto;
     margin-bottom: 20px;
 }
 
+.message {
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #183c55;
+    text-align: right;
+}
+
+.bot {
+    background: #202b45;
+    text-align: left;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
 input {
-    width: 70%;
-    padding: 14px;
-    border-radius: 8px;
-    border: none;
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #263653;
+    background: #080d1b;
+    color: white;
+    outline: none;
 }
 
 button {
-    padding: 14px;
+    padding: 14px 20px;
     background: #00d9ff;
+    color: #080d1b;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
+    font-weight: bold;
     cursor: pointer;
 }
-</style>
-</head>
 
-<body>
+button:hover {
+    background: #00a9cc;
+}
 
-<header>
-<h1>SMART-AI</h1>
-<p>Your intelligent digital assistant</p>
-</header>
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8493ad;
+    font-size: 13px;
+}
 
-<div class="container">
+.status {
+    color: #00d9ff;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media(max-width: 500px) {
+    .input-area {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+</style></head><body><header>
+    <h1>SMART-AI</h1>
+    <p>Your Intelligent Digital Assistant</p>
+</header><div class="container"><div class="welcome">
+    <h2>Welcome to <span>Smart-AI</span></h2>
+    <p>Your ideas. Your questions. One intelligent platform.</p>
+</div>
+
 <div class="chat-box">
 
-<h2>Welcome to Smart-AI</h2>
-<p>How can I help you today?</p>
+    <div id="messages">
+        <div class="message bot">
+            <b>Smart-AI:</b><br>
+            Hello! Welcome to Smart-AI.
+            How can I help you today?
+        </div>
+    </div>
 
-<div id="messages"></div>
+    <div class="input-area">
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Ask Smart-AI anything..."
+        >
 
-<input id="userInput" placeholder="Ask Smart-AI anything...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
 
-<button onclick="sendMessage()">Send</button>
+    <div class="status">
+        ● Smart-AI Interface Online
+    </div>
 
 </div>
-</div>
 
-<script>
+</div><footer>
+    © 2026 SMART-AI. All rights reserved.
+</footer><script>
+
 function sendMessage() {
-    let input = document.getElementById("userInput");
-    let messages = document.getElementById("messages");
 
-    if (input.value.trim() === "") return;
+    const input = document.getElementById("userInput");
+    const messages = document.getElementById("messages");
 
-    messages.innerHTML +=
-    "<p><b>You:</b> " + input.value + "</p>";
+    const text = input.value.trim();
 
-    messages.innerHTML +=
-    "<p><b>Smart-AI:</b> Hello! I'm your new AI assistant interface. My intelligence engine will be connected next.</p>";
+    if (!text) return;
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "message user";
+
+    const userLabel = document.createElement("b");
+    userLabel.textContent = "You: ";
+
+    userMessage.appendChild(userLabel);
+    userMessage.appendChild(document.createTextNode(text));
+
+    messages.appendChild(userMessage);
+
+    const botMessage = document.createElement("div");
+    botMessage.className = "message bot";
+
+    botMessage.textContent =
+        "Smart-AI: Your message has been received! " +
+        "My AI intelligence engine will be connected soon.";
+
+    messages.appendChild(botMessage);
 
     input.value = "";
-}
-</script>
 
-</body>
+    messages.scrollTop = messages.scrollHeight;
+}
+
+document.getElementById("userInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+
+</script></body>
 </html>
