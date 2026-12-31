@@ -208,12 +208,10 @@ async function sendMessage() {
             throw new Error(data.error || "Request failed");
         }
 
-        botMessage.textContent = "Smart-AI: " + data.reply;
-
-    } catch (error) {
-        botMessage.textContent =
-            "Smart-AI: Sorry, I couldn't connect. Please try again.";
-    }
+        botMessage.textContent = "Smart-AI: " + data.repl
+         } catch (error) {
+    botMessage.textContent = "Smart-AI: " + error.message;
+}
 
     messages.scrollTop = messages.scrollHeight;
 }
