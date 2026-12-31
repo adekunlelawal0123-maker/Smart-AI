@@ -1,19 +1,25 @@
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Use POST" });
+    return res.status(405).json({
+      error: "Use POST"
+    });
   }
 
   try {
-    const { message } = req.body || {};
+    const message = req.body?.message;
 
     if (!message || typeof message !== "string") {
-      return res.status(400).json({ error: "Please enter a message." });
+      return res.status(400).json({
+        error: "Please enter a message."
+      });
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
-      return res.status(500).json({ error: "API key is not configured." });
+      return res.status(500).json({
+        error: "Gemini API key is not configured."
+      });
     }
 
     const response = await fetch(
@@ -25,11 +31,11 @@ module.exports = async function handler(req, res) {
           "x-goog-api-key": apiKey
         },
         body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: message }]
-            }
-          ]
+          contents: [{
+            parts: [{
+              text: message
+            }]
+          }]
         })
       }
     );
@@ -37,7 +43,10 @@ module.exports = async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
-      return res.status(502).json({ error: "Gemini request failed." });
+      return res.status(502).json({
+        error: data?.error?.message || "Gemini API request failed.",
+        status: response.status
+      });
     }
 
     const reply = data.candidates?.[0]?.content?.parts
@@ -50,6 +59,8 @@ module.exports = async function handler(req, res) {
     });
 
   } catch (error) {
-    return res.status(500).json({ error: "Something went wrong." });
+    return res.status(500).json({
+      error: "Server error. Please try again."
+    });
   }
 };
