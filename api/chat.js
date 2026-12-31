@@ -1,8 +1,6 @@
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "Use POST"
-    });
+    return res.status(405).json({ error: "Use POST" });
   }
 
   const message = req.body?.message;
@@ -23,14 +21,14 @@ module.exports = async function handler(req, res) {
 
   try {
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "x-goog-api-key": apiKey
         },
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(30000),
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
@@ -52,36 +50,33 @@ module.exports = async function handler(req, res) {
       }
     );
 
-    const data = await response.json();
-
     if (!response.ok) {
+      const data = await response.json();
       return res.status(502).json({
         error: data?.error?.message ||
           "Gemini is temporarily unavailable."
       });
     }
 
-    const reply = data.candidates?.[0]?.content?.parts
-      ?.map(part => part.text || "")
-      .join("")
-      .trim();
-
-    return res.status(200).json({
-      reply: reply || "I couldn't generate a response."
+    res.writeHead(200, {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      "Connection": "keep-alive"
     });
 
+    for await (const chunk of response.body) {
+      res.write(Buffer.from(chunk));
+    }
+
+    res.end();
+
   } catch (error) {
-    if (
-      error.name === "TimeoutError" ||
-      error.name === "AbortError"
-    ) {
-      return res.status(504).json({
-        error: "Gemini is taking too long. Please try again."
+    if (!res.headersSent) {
+      return res.status(500).json({
+        error: "Smart-AI could not connect. Please try again."
       });
     }
 
-    return res.status(500).json({
-      error: "Server error. Please try again."
-    });
+    res.end();
   }
 };
