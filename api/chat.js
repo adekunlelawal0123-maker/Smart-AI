@@ -1,8 +1,6 @@
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "Use POST"
-    });
+    return res.status(405).json({ error: "Use POST" });
   }
 
   try {
@@ -18,34 +16,60 @@ module.exports = async function handler(req, res) {
 
     if (!apiKey) {
       return res.status(500).json({
-        error: "Gemini API key is not configured."
+        error: "API key is not configured."
       });
     }
 
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: JSON.stringify({
-          contents: [{
-            parts: [{
-              text: message
-            }]
-          }]
-        })
-      }
-    );
+    let response;
+    let data;
 
-    const data = await response.json();
+    const retryable = [408, 429, 500, 502, 503, 504];
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      response = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{
+                text: "You are Smart-AI. Answer clearly, helpfully, and briefly."
+              }]
+            },
+            contents: [{
+              parts: [{ text: message }]
+            }],
+            generationConfig: {
+              thinkingConfig: {
+                thinkingLevel: "LOW"
+              },
+              maxOutputTokens: 1024
+            }
+          })
+        }
+      );
+
+      data = await response.json();
+
+      if (response.ok || !retryable.includes(response.status)) {
+        break;
+      }
+
+      if (attempt < 2) {
+        await new Promise(resolve =>
+          setTimeout(resolve, 800 * (attempt + 1))
+        );
+      }
+    }
 
     if (!response.ok) {
       return res.status(502).json({
-        error: data?.error?.message || "Gemini API request failed.",
-        status: response.status
+        error: data?.error?.message ||
+          "Gemini is temporarily unavailable."
       });
     }
 
