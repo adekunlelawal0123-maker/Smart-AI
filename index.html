@@ -172,36 +172,48 @@ footer {
     © 2026 SMART-AI. All rights reserved.
 </footer><script>
 
-function sendMessage() {
-
+async function sendMessage() {
     const input = document.getElementById("userInput");
     const messages = document.getElementById("messages");
-
     const text = input.value.trim();
 
     if (!text) return;
 
     const userMessage = document.createElement("div");
     userMessage.className = "message user";
-
-    const userLabel = document.createElement("b");
-    userLabel.textContent = "You: ";
-
-    userMessage.appendChild(userLabel);
-    userMessage.appendChild(document.createTextNode(text));
-
+    userMessage.textContent = "You: " + text;
     messages.appendChild(userMessage);
+
+    input.value = "";
 
     const botMessage = document.createElement("div");
     botMessage.className = "message bot";
-
-    botMessage.textContent =
-        "Smart-AI: Your message has been received! " +
-        "My AI intelligence engine will be connected soon.";
-
+    botMessage.textContent = "Smart-AI: Thinking...";
     messages.appendChild(botMessage);
 
-    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Request failed");
+        }
+
+        botMessage.textContent = "Smart-AI: " + data.reply;
+
+    } catch (error) {
+        botMessage.textContent =
+            "Smart-AI: Sorry, I couldn't connect. Please try again.";
+    }
 
     messages.scrollTop = messages.scrollHeight;
 }
