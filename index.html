@@ -659,31 +659,86 @@ function newChat() {
 }
 
 const timeZones = {
-    "lagos":"Africa/Lagos",
-    "nigeria":"Africa/Lagos",
-    "london":"Europe/London",
-    "new york":"America/New_York",
-    "tokyo":"Asia/Tokyo",
-    "japan":"Asia/Tokyo",
-    "dubai":"Asia/Dubai",
-    "india":"Asia/Kolkata",
-    "paris":"Europe/Paris",
-    "berlin":"Europe/Berlin",
-    "sydney":"Australia/Sydney",
-    "accra":"Africa/Accra",
-    "nairobi":"Africa/Nairobi",
-    "cairo":"Africa/Cairo",
-    "singapore":"Asia/Singapore"
+    "lagos": "Africa/Lagos",
+    "nigeria": "Africa/Lagos",
+    "ibadan": "Africa/Lagos",
+    "abuja": "Africa/Lagos",
+    "london": "Europe/London",
+    "new york": "America/New_York",
+    "tokyo": "Asia/Tokyo",
+    "japan": "Asia/Tokyo",
+    "dubai": "Asia/Dubai",
+    "india": "Asia/Kolkata",
+    "paris": "Europe/Paris",
+    "berlin": "Europe/Berlin",
+    "sydney": "Australia/Sydney",
+    "accra": "Africa/Accra",
+    "nairobi": "Africa/Nairobi",
+    "cairo": "Africa/Cairo",
+    "singapore": "Asia/Singapore",
+    "los angeles": "America/Los_Angeles",
+    "toronto": "America/Toronto",
+    "vancouver": "America/Vancouver",
+    "chicago": "America/Chicago",
+    "houston": "America/Chicago",
+    "miami": "America/New_York",
+    "seoul": "Asia/Seoul",
+    "beijing": "Asia/Shanghai",
+    "shanghai": "Asia/Shanghai",
+    "hong kong": "Asia/Hong_Kong",
+    "bangkok": "Asia/Bangkok",
+    "jakarta": "Asia/Jakarta",
+    "istanbul": "Europe/Istanbul",
+    "moscow": "Europe/Moscow",
+    "rome": "Europe/Rome",
+    "madrid": "Europe/Madrid",
+    "amsterdam": "Europe/Amsterdam",
+    "zurich": "Europe/Zurich",
+    "lisbon": "Europe/Lisbon",
+    "johannesburg": "Africa/Johannesburg",
+    "kampala": "Africa/Kampala",
+    "dar es salaam": "Africa/Dar_es_Salaam",
+    "perth": "Australia/Perth",
+    "melbourne": "Australia/Melbourne",
+    "auckland": "Pacific/Auckland",
+    "honolulu": "Pacific/Honolulu"
 };
 
 function checkWorldTime() {
     const city = document.getElementById("cityInput").value.trim().toLowerCase();
     const result = document.getElementById("worldResult");
-    const zone = timeZones[city];
 
-    if (!zone) {
-        result.textContent = "Location not found. Try London, Tokyo, Lagos or Dubai.";
+    if (!city) {
+        result.textContent = "Please enter a city.";
         return;
+    }
+
+    let zone = timeZones[city];
+
+    // Try matching other supported time zones automatically.
+    if (!zone && typeof Intl.supportedValuesOf === "function") {
+        const zones = Intl.supportedValuesOf("timeZone");
+
+        const normalize = value =>
+            value.toLowerCase()
+                .replace(/_/g, " ")
+                .replace(/-/g, " ")
+                .trim();
+
+        zone = zones.find(z =>
+            normalize(z.split("/").pop()) === normalize(city)
+        );
+    }
+
+    // Also accept a valid IANA time-zone name.
+    if (!zone) {
+        try {
+            new Intl.DateTimeFormat("en", { timeZone: city });
+            zone = city;
+        } catch (error) {
+            result.textContent = "Location not found. Try another city or time zone.";
+            return;
+        }
     }
 
     const now = new Date();
@@ -703,8 +758,9 @@ function checkWorldTime() {
             day: "numeric",
             month: "long",
             year: "numeric"
-        }).format(now);
-}
+        }).format(now) +
+        "\n🌐 Time zone: " + zone;
+            }
 
 async function sendMessage() {
     const input = document.getElementById("userInput");
