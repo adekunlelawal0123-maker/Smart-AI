@@ -188,7 +188,7 @@ async function sendMessage() {
 
     const botMessage = document.createElement("div");
     botMessage.className = "message bot";
-    botMessage.textContent = "Smart-AI: Thinking...";
+    botMessage.textContent = "Smart-AI: ";
     messages.appendChild(botMessage);
 
     messages.scrollTop = messages.scrollHeight;
@@ -202,16 +202,61 @@ async function sendMessage() {
             body: JSON.stringify({ message: text })
         });
 
-        const data = await response.json();
-
         if (!response.ok) {
+            const data = await response.json();
             throw new Error(data.error || "Request failed");
         }
 
-       botMessage.textContent = "Smart-AI: " + (data.reply || data.error || "No reply received."); 
-         } catch (error) {
-    botMessage.textContent = "Smart-AI: " + error.message;
-}
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        let buffer = "";
+        let reply = "";
+
+        while (true) {
+            const { value, done } = await reader.read();
+
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+
+            const events = buffer.split("\n\n");
+            buffer = events.pop();
+
+            for (const event of events) {
+                for (const line of event.split("\n")) {
+                    if (!line.startsWith("data:")) continue;
+
+                    const json = line.slice(5).trim();
+
+                    if (!json || json === "[DONE]") continue;
+
+                    try {
+                        const data = JSON.parse(json);
+                        const parts =
+                            data.candidates?.[0]?.content?.parts || [];
+
+                        for (const part of parts) {
+                            if (part.text) {
+                                reply += part.text;
+                                botMessage.textContent = "Smart-AI: " + reply;
+                                messages.scrollTop = messages.scrollHeight;
+                            }
+                        }
+                    } catch (error) {
+                        console.log("Stream parsing:", error);
+                    }
+                }
+            }
+        }
+
+        if (!reply) {
+            botMessage.textContent = "Smart-AI: No reply received.";
+        }
+
+    } catch (error) {
+        botMessage.textContent = "Smart-AI: " + error.message;
+    }
 
     messages.scrollTop = messages.scrollHeight;
 }
