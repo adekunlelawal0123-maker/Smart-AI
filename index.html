@@ -135,16 +135,6 @@ button, textarea {
 
 .page.active {
     display: block;
-}
-
-.hero {
-    text-align: center;
-    margin: 45px 0 35px;
-}
-
-.icon {
-    width: 65px;
-    height: 65px;
     border-radius: 20px;
     display: grid;
     place-items: center;
@@ -751,30 +741,52 @@ async function checkWorldTime() {
     const result = document.getElementById("worldResult");
 
     if (!city) {
-        result.textContent = "Please enter a city.";
+        result.textContent = "Please enter a city or country.";
         return;
     }
 
-    result.textContent = "🌍 Searching worldwide locations...";
+    result.textContent = "🌍 Searching worldwide...";
 
     try {
-        const response = await fetch(
-            "https://geocoding-api.open-meteo.com/v1/search?name=" +
-            encodeURIComponent(city) +
-            "&count=10&language=en&format=json"
-        );
+        async function searchCity(name) {
+            const response = await fetch(
+                "https://geocoding-api.open-meteo.com/v1/search?name=" +
+                encodeURIComponent(name) +
+                "&count=10&language=en&format=json"
+            );
 
-        const data = await response.json();
+            if (!response.ok) return null;
 
-        if (!data.results || data.results.length === 0) {
-            result.textContent = "Location not found. Try another city.";
-            return;
-        } 
+            const data = await response.json();
 
-        const location = data.results[0];
+            return data.results?.find(place => place.timezone) || null;
+        }
 
-        if (!location.timezone) {
-            result.textContent = "Time zone unavailable for this city.";
+        let location = await searchCity(city);
+        let countryName = "";
+
+        // If no city is found, try searching for a country.
+        if (!location) {
+            const countryResponse = await fetch(
+                "https://restcountries.com/v3.1/name/" +
+                encodeURIComponent(city) +
+                "?fullText=true&fields=name,capital"
+            );
+
+            if (countryResponse.ok) {
+                const countries = await countryResponse.json();
+                const country = countries[0];
+
+                if (country?.capital?.length) {
+                    countryName = country.name.common;
+                    location = await searchCity(country.capital[0]);
+                }
+            }
+        }
+
+        if (!location) {
+            result.textContent =
+                "Location not found. Try a city or country name.";
             return;
         }
 
@@ -782,7 +794,7 @@ async function checkWorldTime() {
 
         result.textContent =
             "🌍 " + location.name +
-            (location.country ? ", " + location.country : "") +
+            (countryName ? ", " + countryName : "") +
             "\n🕒 " + new Intl.DateTimeFormat("en-GB", {
                 timeZone: location.timezone,
                 hour: "2-digit",
@@ -800,9 +812,10 @@ async function checkWorldTime() {
             "\n🌐 Time zone: " + location.timezone;
 
     } catch (error) {
-        result.textContent = "Unable to search. Please check your internet connection.";
+        result.textContent =
+            "Unable to search. Please check your internet connection.";
     }
-}
+                    }
     
 const worldClockCities = [
     { id: "clock-lagos", zone: "Africa/Lagos" },
@@ -829,7 +842,17 @@ function updateWorldClocks() {
             }).format(now);
         }
     });
+}}
+
+.hero {
+    text-align: center;
+    margin: 45px 0 35px;
 }
+
+.icon {
+    width: 65px;
+    height: 65px;
+
 
 updateWorldClocks();
 setInterval(updateWorldClocks, 1000);
