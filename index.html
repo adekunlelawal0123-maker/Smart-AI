@@ -803,7 +803,35 @@ function checkWorldTime() {
         }).format(now) +
         "\n🌐 Time zone: " + zone;
             }
+const worldClockCities = [
+    { id: "clock-lagos", zone: "Africa/Lagos" },
+    { id: "clock-london", zone: "Europe/London" },
+    { id: "clock-newyork", zone: "America/New_York" },
+    { id: "clock-tokyo", zone: "Asia/Tokyo" },
+    { id: "clock-dubai", zone: "Asia/Dubai" },
+    { id: "clock-sydney", zone: "Australia/Sydney" }
+];
 
+function updateWorldClocks() {
+    const now = new Date();
+
+    worldClockCities.forEach(city => {
+        const display = document.getElementById(city.id);
+
+        if (display) {
+            display.textContent = new Intl.DateTimeFormat("en-GB", {
+                timeZone: city.zone,
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            }).format(now);
+        }
+    });
+}
+
+updateWorldClocks();
+setInterval(updateWorldClocks, 1000);
 async function sendMessage() {
     const input = document.getElementById("userInput");
     const messages = document.getElementById("messages");
