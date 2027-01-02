@@ -3,130 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+
 <title>SMART-AI 2.0 | Future Intelligence</title>
 
 <style>
 :root {
     --bg: #080d19;
+    --sidebar: #0b1323;
     --panel: #101a2d;
-    --panel2: #14223a;
+    --panel2: #14233b;
     --blue: #318bff;
     --purple: #8055ff;
     --text: #f1f5ff;
     --muted: #91a3bd;
     --border: rgba(255,255,255,.09);
+    --green: #45dfa0;
 }
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
     background: var(--bg);
     color: var(--text);
     font-family: Arial, sans-serif;
-}
-
-button, textarea {
-    font-family: inherit;
-}
-
-.app {
-    display: flex;
     min-height: 100vh;
 }
 
-.sidebar {
-    width: 250px;
-    background: #0b1323;
-    border-right: 1px solid var(--border);
-    padding: 23px 16px;
-    flex-shrink: 0;
+button, input, textarea {
+    font: inherit;
 }
 
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: var(--blue);
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 7px;
-}
-
-.new-chat {
-    width: 100%;
-    padding: 13px;
-    margin: 30px 0 22px;
-    border: 1px solid var(--blue);
-    border-radius: 10px;
-    color: white;
-    background: rgba(49,139,255,.12);
+button {
     cursor: pointer;
-}
-
-.nav-title {
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin: 22px 8px 10px;
-}
-
-.nav-btn {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 12px;
-    border: 0;
-    border-radius: 9px;
-    background: transparent;
-    color: #c7d5ea;
-    cursor: pointer;
-    margin: 3px 0;
-    font-size: 13px;
-}
-
-.nav-btn:hover,
-.nav-btn.active {
-    background: rgba(49,139,255,.16);
-    color: white;
-}
-
-.main {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-.topbar {
-    height: 65px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 25px;
-}
-
-.online {
-    color: #45dfa0;
-    font-size: 12px;
-}
-
-.content {
-    width: 100%;
-    max-width: 1050px;
-    padding: 30px 22px;
-    margin: auto;
-    flex: 1;
 }
 
 .page {
@@ -135,824 +48,1570 @@ button, textarea {
 
 .page.active {
     display: block;
-    border-radius: 20px;
-    display: grid;
-    place-items: center;
-    margin: auto;
-    font-size: 30px;
-    background: linear-gradient(135deg,var(--blue),var(--purple));
-    box-shadow: 0 0 30px rgba(49,139,255,.3);
-}
-
-.hero h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-.hero p {
-    color: var(--muted);
-    line-height: 1.7;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 14px;
-}
-
-.card {
-    background: linear-gradient(145deg,#14233b,#0e182a);
-    border: 1px solid var(--border);
-    padding: 22px;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.card:hover {
-    border-color: var(--blue);
-    transform: translateY(-3px);
-}
-
-.card-icon {
-    font-size: 26px;
-}
-
-.card h3 {
-    font-size: 15px;
-    margin-bottom: 7px;
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.page-title {
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.page-description {
-    color: var(--muted);
-    margin-bottom: 25px;
-    line-height: 1.6;
-}
-
-.chat-area {
-    min-height: 280px;
-    max-height: 55vh;
-    overflow-y: auto;
-    margin-bottom: 15px;
-}
-
-.message {
-    padding: 15px 18px;
-    border-radius: 14px;
-    margin: 13px 0;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.user {
-    background: #183a65;
-    margin-left: auto;
-    max-width: 85%;
-}
-
-.bot {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    max-width: 95%;
-}
-
-.composer {
-    display: flex;
-    gap: 10px;
-    padding: 10px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    border-radius: 15px;
-}
-
-.composer textarea {
-    flex: 1;
-    min-width: 0;
-    resize: none;
-    background: transparent;
-    color: white;
-    border: none;
-    outline: none;
-    padding: 10px;
-    font-size: 15px;
-}
-
-.send {
-    border: 0;
-    background: var(--blue);
-    color: white;
-    border-radius: 10px;
-    padding: 12px 18px;
-    cursor: pointer;
-}
-
-.send:disabled {
-    opacity: .5;
-}
-
-.tool-panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 25px;
-    border-radius: 15px;
-    line-height: 1.8;
-}
-
-.tool-panel input,
-.tool-panel select {
-    width: 100%;
-    padding: 13px;
-    background: #0a1425;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    color: white;
-    margin: 10px 0;
-}
-
-.primary-btn {
-    background: var(--blue);
-    color: white;
-    border: none;
-    padding: 12px 17px;
-    border-radius: 9px;
-    cursor: pointer;
-}
-
-.result {
-    margin-top: 20px;
-    padding: 16px;
-    background: #0b1526;
-    border-radius: 10px;
-    white-space: pre-wrap;
-}
-
-.footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
-    padding: 15px;
-}
-
-@media(max-width:750px) {
-    .sidebar {
-        width: 190px;
-        padding: 15px 9px;
-    }
-
-    .grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-}
-
-@media(max-width:550px) {
-    .app {
-        display: block;
-    }
-
-    .sidebar {
-        width: 100%;
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-        padding: 13px;
-    }
-
-    .sidebar .subtitle,
-    .sidebar .new-chat,
-    .nav-title {
-        display: none;
-    }
-
-    .sidebar nav {
-        display: flex;
-        overflow-x: auto;
-        gap: 5px;
-        margin-top: 12px;
-    }
-
-    .nav-btn {
-        width: auto;
-        white-space: nowrap;
-        padding: 10px;
-        font-size: 12px;
-    }
-
-    .topbar {
-        padding: 0 15px;
-    }
-
-    .content {
-        padding: 20px 14px;
-    }
-
-    .grid {
-        grid-template-columns: repeat(2,1fr);
-        gap: 10px;
-    }
-
-    .card {
-        padding: 15px;
-    }
-
-    .hero {
-        margin-top: 25px;
-    }
-
-    .hero h1 {
-        font-size: 25px;
-    }
 }
 </style>
 </head>
-
 <body>
 
 <div class="app">
 
-<aside class="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-    <div class="logo">SMART<span>-AI</span></div>
-    <div class="subtitle">NEXT GENERATION INTELLIGENCE</div>
+        <div class="logo">SMART<span>-AI</span></div>
+        <div class="subtitle">NEXT GENERATION INTELLIGENCE</div>
 
-    <button class="new-chat" onclick="newChat()">
-        ＋ New conversation
-    </button>
+        <button class="new-chat" onclick="newChat()">
+            + New Chat
+        </button>
 
-    <div class="nav-title">MAIN MENU</div>
+        <nav class="navigation">
 
-    <nav>
-        <button class="nav-btn active" onclick="showPage('home',this)">⌂ Home</button>
-        <button class="nav-btn" onclick="showPage('chat',this)">✦ AI Chat</button>
-        <button class="nav-btn" onclick="showPage('image',this)">🎨 Image Studio</button>
-        <button class="nav-btn" onclick="showPage('video',this)">🎬 Video Studio</button>
-        <button class="nav-btn" onclick="showPage('voice',this)">🎙️ Voice Studio</button>
-        <button class="nav-btn" onclick="showPage('code',this)">💻 Coding Lab</button>
-        <button class="nav-btn" onclick="showPage('research',this)">🔬 Research</button>
-        <button class="nav-btn" onclick="showPage('docs',this)">📄 Documents</button>
-        <button class="nav-btn" onclick="showPage('world',this)">🌍 World Intelligence</button>
-        <button class="nav-btn" onclick="showPage('learn',this)">📚 Learning Centre</button>
-    </nav>
+            <button onclick="showPage('home')">⌂ Home</button>
 
-</aside>
+            <button onclick="showPage('chat')">✦ AI Chat</button>
 
-<main class="main">
+            <button onclick="showPage('image')">🎨 Image Studio</button>
 
-<header class="topbar">
-    <strong id="topTitle">SMART-AI Dashboard</strong>
-    <span class="online">● System Online</span>
-</header>
+            <button onclick="showPage('video')">🎬 Video Studio</button>
 
-<div class="content">
+            <button onclick="showPage('voice')">🎙️ Voice Studio</button>
 
+            <button onclick="showPage('code')">💻 Coding Lab</button>
+
+            <button onclick="showPage('research')">🔬 Research Centre</button>
+
+            <button onclick="showPage('documents')">📄 Document Studio</button>
+
+            <button onclick="showPage('world')">🌍 World Intelligence</button>
+
+            <button onclick="showPage('learning')">📚 Learning Centre</button>
+
+            <button onclick="showPage('premium')">👑 Premium</button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            SMART-AI SYSTEM ONLINE
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-button" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <div class="topbar-title">SMART-AI</div>
+
+            <div class="system-status">
+                <span class="online-dot"></span>
+                ONLINE
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT STARTS HERE -->
+        <div class="content-area">
+            <!-- HOME DASHBOARD -->
 <section class="page active" id="home">
 
     <div class="hero">
-        <div class="icon">✦</div>
-        <h1>Welcome to SMART-AI</h1>
-        <p>Your ideas. Your questions. Your imagination.<br>
-        One intelligent ecosystem.</p>
+
+        <div class="hero-badge">✦ SMART-AI 2.0</div>
+
+        <h1>Welcome to the Future of Intelligence</h1>
+
+        <p>
+            Your intelligent workspace for creativity,
+            learning, research and innovation.
+        </p>
+
+        <button onclick="showPage('chat')">
+            Start AI Conversation →
+        </button>
+
     </div>
 
-    <div class="grid">
 
-        <div class="card" onclick="showPage('chat')">
-            <div class="card-icon">🧠</div>
+    <div class="section-heading">
+        <h2>Explore SMART-AI</h2>
+        <p>Choose a tool to get started.</p>
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card" onclick="showPage('chat')">
+            <span>✦</span>
             <h3>AI Chat</h3>
-            <p>Think, ask questions and explore ideas.</p>
+            <p>Chat with your intelligent assistant.</p>
         </div>
 
-        <div class="card" onclick="showPage('image')">
-            <div class="card-icon">🎨</div>
+        <div class="dashboard-card" onclick="showPage('image')">
+            <span>🎨</span>
             <h3>Image Studio</h3>
-            <p>Explore AI-powered image creation.</p>
+            <p>Explore AI image creation.</p>
         </div>
 
-        <div class="card" onclick="showPage('video')">
-            <div class="card-icon">🎬</div>
+        <div class="dashboard-card" onclick="showPage('video')">
+            <span>🎬</span>
             <h3>Video Studio</h3>
-            <p>Explore video creation from ideas and pictures.</p>
+            <p>Explore AI video creation.</p>
         </div>
 
-        <div class="card" onclick="showPage('voice')">
-            <div class="card-icon">🎙️</div>
+        <div class="dashboard-card" onclick="showPage('voice')">
+            <span>🎙️</span>
             <h3>Voice Studio</h3>
-            <p>Discover voice and audio tools.</p>
+            <p>Explore voice intelligence.</p>
         </div>
 
-        <div class="card" onclick="showPage('code')">
-            <div class="card-icon">💻</div>
+        <div class="dashboard-card" onclick="showPage('code')">
+            <span>💻</span>
             <h3>Coding Lab</h3>
-            <p>Build and understand software.</p>
+            <p>Learn and build software.</p>
         </div>
 
-        <div class="card" onclick="showPage('research')">
-            <div class="card-icon">🔬</div>
+        <div class="dashboard-card" onclick="showPage('research')">
+            <span>🔬</span>
             <h3>Research Centre</h3>
-            <p>Explore knowledge and ideas.</p>
+            <p>Explore information and ideas.</p>
         </div>
 
-        <div class="card" onclick="showPage('docs')">
-            <div class="card-icon">📄</div>
+        <div class="dashboard-card" onclick="showPage('documents')">
+            <span>📄</span>
             <h3>Document Studio</h3>
             <p>Work with documents and writing.</p>
         </div>
 
-        <div class="card" onclick="showPage('world')">
-            <div class="card-icon">🌍</div>
+        <div class="dashboard-card" onclick="showPage('world')">
+            <span>🌍</span>
             <h3>World Intelligence</h3>
-            <p>Explore time zones around the world.</p>
+            <p>Explore global time and information.</p>
         </div>
 
-        <div class="card" onclick="showPage('learn')">
-            <div class="card-icon">📚</div>
+        <div class="dashboard-card" onclick="showPage('learning')">
+            <span>📚</span>
             <h3>Learning Centre</h3>
-            <p>Learn, practise and discover.</p>
+            <p>Build knowledge and skills.</p>
+        </div>
+
+        <div class="dashboard-card premium-card" onclick="showPage('premium')">
+            <span>👑</span>
+            <h3>Premium</h3>
+            <p>Explore advanced membership features.</p>
         </div>
 
     </div>
 
 </section>
-
+<!-- AI CHAT -->
 <section class="page" id="chat">
 
-    <h2 class="page-title">✦ SMART-AI Chat</h2>
-    <p class="page-description">Your intelligent conversation space.</p>
-
-    <div class="chat-area" id="messages">
-        <div class="message bot">
-            Smart-AI: Welcome! What would you like to explore today?
-        </div>
+    <div class="page-header">
+        <h2>✦ AI Chat</h2>
+        <p>Your intelligent conversation space.</p>
     </div>
 
-    <div class="composer">
-        <textarea id="userInput" rows="1"
-        placeholder="Ask Smart-AI anything..."></textarea>
+    <div class="chat-container">
 
-        <button class="send" id="sendButton"
-        onclick="sendMessage()">Send ↑</button>
+        <div class="chat-heading">
+            <div>
+                <h3>SMART Assistant</h3>
+                <p>Your AI assistant is ready.</p>
+            </div>
+
+            <span class="online-dot"></span>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+
+            <div class="message ai-message">
+                <strong>SMART AI</strong>
+                <p>Hello! Welcome to SMART-AI 2.0. How can I help you today?</p>
+            </div>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <textarea
+                id="chatInput"
+                placeholder="Ask SMART anything..."
+                rows="2"
+            ></textarea>
+
+            <button id="sendButton" onclick="sendMessage()">
+                Send ➤
+            </button>
+
+        </div>
+
+        <p class="chat-disclaimer">
+            AI responses may sometimes contain mistakes.
+        </p>
+
     </div>
 
 </section>
-
+<!-- IMAGE STUDIO -->
 <section class="page" id="image">
-    <h2 class="page-title">🎨 Image Studio</h2>
-    <p class="page-description">Your creative image workspace.</p>
+
+    <div class="page-header">
+        <h2>🎨 Image Studio</h2>
+        <p>Your creative space for AI-powered images.</p>
+    </div>
 
     <div class="tool-panel">
-        <h3>AI Image Creation</h3>
-        <p>Describe the image you want SMART-AI to create.</p>
-        <input id="imagePrompt" placeholder="Describe your image idea...">
-        <button class="primary-btn" onclick="comingSoon('Image generation')">
-            Create Image
-        </button>
-        <div class="result" id="imageResult">
-            Image generation integration is coming next.
-        </div>
-    </div>
-</section>
 
+        <div class="studio-icon">🎨</div>
+
+        <h3>AI Image Generator</h3>
+
+        <p>Turn creative ideas into beautiful images.</p>
+
+        <textarea
+            id="imagePrompt"
+            placeholder="Describe the image you want to create..."
+            rows="4"
+        ></textarea>
+
+        <button disabled>
+            Image generation coming soon
+        </button>
+
+        <div class="feature-note">
+            Image generation will become available after
+            connecting a supported AI image-generation service.
+        </div>
+
+    </div>
+
+</section>
+<!-- VIDEO STUDIO -->
 <section class="page" id="video">
-    <h2 class="page-title">🎬 Video Studio</h2>
-    <p class="page-description">Turn imagination into moving stories.</p>
+
+    <div class="page-header">
+        <h2>🎬 Video Studio</h2>
+        <p>Explore the future of AI video creation.</p>
+    </div>
 
     <div class="tool-panel">
-        <h3>AI Video Creator</h3>
-        <p>Describe the video you want to create.</p>
-        <input id="videoPrompt" placeholder="Describe your video idea...">
-        <button class="primary-btn" onclick="comingSoon('Video generation')">
-            Create Video
-        </button>
-        <div class="result">
-            Video generation integration is coming next.
-            Image-to-video support is part of our roadmap.
-        </div>
-    </div>
-</section>
 
+        <div class="studio-icon">🎬</div>
+
+        <h3>AI Video Generator</h3>
+
+        <p>Transform creative ideas into video concepts.</p>
+
+        <textarea
+            id="videoPrompt"
+            placeholder="Describe the video you want to create..."
+            rows="4"
+        ></textarea>
+
+        <button disabled>
+            Video generation coming soon
+        </button>
+
+        <div class="feature-note">
+            Video generation requires a connected AI video service.
+        </div>
+
+    </div>
+
+</section>
+<!-- VOICE STUDIO -->
 <section class="page" id="voice">
-    <h2 class="page-title">🎙️ Voice Studio</h2>
-    <p class="page-description">Explore voice-powered intelligence.</p>
+
+    <div class="page-header">
+        <h2>🎙️ Voice Studio</h2>
+        <p>Explore voice technology and AI speech.</p>
+    </div>
 
     <div class="tool-panel">
-        <h3>Voice Workspace</h3>
-        <p>Voice input and spoken AI responses will be connected here.</p>
-        <button class="primary-btn" onclick="comingSoon('Voice tools')">
-            Explore Voice AI
-        </button>
-    </div>
-</section>
 
+        <div class="studio-icon">🎙️</div>
+
+        <h3>AI Voice Assistant</h3>
+
+        <p>Explore speech and voice-powered experiences.</p>
+
+        <textarea
+            id="voiceText"
+            placeholder="Enter text you would like to convert into speech..."
+            rows="4"
+        ></textarea>
+
+        <button disabled>
+            Voice generation coming soon
+        </button>
+
+        <div class="feature-note">
+            Voice generation will require a connected
+            AI speech service.
+        </div>
+
+    </div>
+
+</section>
+<!-- CODING LAB -->
 <section class="page" id="code">
-    <h2 class="page-title">💻 Coding Lab</h2>
-    <p class="page-description">Build, understand and improve software.</p>
+
+    <div class="page-header">
+        <h2>💻 Coding Lab</h2>
+        <p>Your workspace for learning and building software.</p>
+    </div>
 
     <div class="tool-panel">
-        <h3>Ask the Coding Assistant</h3>
-        <p>Ask SMART-AI to help you write or understand code.</p>
-        <button class="primary-btn" onclick="openChatWith('Help me with a coding project.')">
-            Start Coding
-        </button>
-    </div>
-</section>
 
+        <div class="studio-icon">💻</div>
+
+        <h3>AI Coding Assistant</h3>
+
+        <p>Ask questions about programming, debugging and software development.</p>
+
+        <textarea
+            id="codePrompt"
+            placeholder="Example: Help me build a website using HTML, CSS and JavaScript..."
+            rows="5"
+        ></textarea>
+
+        <button onclick="openChatWith('Help me with this coding task: ')">
+            Ask SMART AI →
+        </button>
+
+        <div class="feature-note">
+            Coding assistance will use the SMART-AI chat service.
+        </div>
+
+    </div>
+
+</section>
+<!-- RESEARCH CENTRE -->
 <section class="page" id="research">
-    <h2 class="page-title">🔬 Research Centre</h2>
-    <p class="page-description">Explore information and develop ideas.</p>
--panel">
-        <h3>Research Assistant</h3>
-        <p>Start a research conversation with SMART-AI.</p>
-        <button class="primary-btn" onclick="openChatWith('Help me research a topic.')">
-            Start Research
-        </button>
-    </div>
-</section>
 
-<section class="page" id="docs">
-    <h2 class="page-title">📄 Document Studio</h2>
-    <p class="page-description">Your writing and document workspace.</p>
+    <div class="page-header">
+        <h2>🔬 Research Centre</h2>
+        <p>Explore knowledge, discover information and investigate ideas.</p>
+    </div>
+
     <div class="tool-panel">
-        <h3>Document Assistant</h3>
-        <p>Create and understand documents with AI assistance.</p>
-        <button class="primary-btn" onclick="openChatWith('Help me create a document.')">
-            Start a Document
-        </button>
-    </div>
-</section>
 
+        <div class="studio-icon">🔬</div>
+
+        <h3>SMART Research Assistant</h3>
+
+        <p>Ask questions and explore different subjects.</p>
+
+        <textarea
+            id="researchPrompt"
+            placeholder="What would you like to research?"
+            rows="5"
+        ></textarea>
+
+        <button onclick="openChatWith('Help me research this topic: ')">
+            Start Research →
+        </button>
+
+        <div class="feature-note">
+            Research assistance uses the SMART-AI chat service.
+            Live web research will require a search integration.
+        </div>
+
+    </div>
+
+</section>
+<!-- DOCUMENT STUDIO -->
+<section class="page" id="documents">
+
+    <div class="page-header">
+        <h2>📄 Document Studio</h2>
+        <p>Your workspace for writing and document creation.</p>
+    </div>
+
+    <div class="tool-panel">
+
+        <div class="studio-icon">📄</div>
+
+        <h3>SMART Document Assistant</h3>
+
+        <p>Create, improve and understand written documents.</p>
+
+        <textarea
+            id="documentPrompt"
+            placeholder="Describe the document you want SMART to help you create..."
+            rows="5"
+        ></textarea>
+
+        <button onclick="openChatWith('Help me create or improve this document: ')">
+            Create with SMART →
+        </button>
+
+        <div class="feature-note">
+            Document assistance uses the SMART-AI chat service.
+            File export and editing tools can be added separately.
+        </div>
+
+    </div>
+
+</section>
+<!-- WORLD INTELLIGENCE -->
 <section class="page" id="world">
-    <h2 class="page-title">🌍 World Intelligence</h2>
-    <p class="page-description">Check the current time in cities worldwide.</p>
+
+    <div class="page-header">
+        <h2>🌍 World Intelligence</h2>
+        <p>Explore global time zones and international locations.</p>
+    </div>
+
+    <!-- CITY SEARCH -->
     <div class="tool-panel">
-        <h3>Global Clock</h3>
-        <input id="cityInput" placeholder="Example: London, Tokyo, New York">
-        <button class="primary-btn" onclick="checkWorldTime()">Check Local Time</button>
-        <div class="result" id="worldResult">Your worldwide clock will appear here.</div>
+
+        <h3>🌐 Global Location Search</h3>
+
+        <p>Find the current local time in cities around the world.</p>
+
+        <div class="world-search">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter a city e.g. London, Tokyo, New York"
+            >
+
+            <button onclick="searchWorldCity()">
+                Search
+            </button>
+
+        </div>
+
+        <div id="worldSearchResult"></div>
+
     </div>
-    <div class="world-clocks">
-    <h3>🌐 Live World Clocks</h3>
-    <p>Current local time around the world.</p>
 
-    <div class="grid">
-        <div class="card">
-            🇳🇬
-            <h3>Lagos</h3>
-            <p id="clock-lagos">Loading...</p>
+
+    <!-- GLOBAL CLOCKS -->
+    <div class="tool-panel">
+
+        <h3>🕒 Live World Clocks</h3>
+
+        <p>Monitor international time zones in real time.</p>
+
+        <div class="clock-grid" id="worldClockGrid">
+
+            <div class="clock-card">
+                <h4>🇳🇬 Lagos</h4>
+                <div class="clock-time" id="clock-lagos">--:--:--</div>
+                <p id="date-lagos">Loading...</p>
+                <small>Africa/Lagos</small>
+            </div>
+
+            <div class="clock-card">
+                <h4>🇬🇧 London</h4>
+                <div class="clock-time" id="clock-london">--:--:--</div>
+                <p id="date-london">Loading...</p>
+                <small>Europe/London</small>
+            </div>
+
+            <div class="clock-card">
+                <h4>🇺🇸 New York</h4>
+                <div class="clock-time" id="clock-newyork">--:--:--</div>
+                <p id="date-newyork">Loading...</p>
+                <small>America/New_York</small>
+            </div>
+
+            <div class="clock-card">
+                <h4>🇯🇵 Tokyo</h4>
+                <div class="clock-time" id="clock-tokyo">--:--:--</div>
+                <p id="date-tokyo">Loading...</p>
+                <small>Asia/Tokyo</small>
+            </div>
+
+            <div class="clock-card">
+                <h4>🇦🇪 Dubai</h4>
+                <div class="clock-time" id="clock-dubai">--:--:--</div>
+                <p id="date-dubai">Loading...</p>
+                <small>Asia/Dubai</small>
+            </div>
+
+            <div class="clock-card">
+                <h4>🇦🇺 Sydney</h4>
+                <div class="clock-time" id="clock-sydney">--:--:--</div>
+                <p id="date-sydney">Loading...</p>
+                <small>Australia/Sydney</small>
+            </div>
+
         </div>
 
-        <div class="card">
-            🇬🇧
-            <h3>London</h3>
-            <p id="clock-london">Loading...</p>
-        </div>
-
-        <div class="card">
-            🇺🇸
-            <h3>New York</h3>
-            <p id="clock-newyork">Loading...</p>
-        </div>
-
-        <div class="card">
-            🇯🇵
-            <h3>Tokyo</h3>
-            <p id="clock-tokyo">Loading...</p>
-        </div>
-
-        <div class="card">
-            🇦🇪
-            <h3>Dubai</h3>
-            <p id="clock-dubai">Loading...</p>
-        </div>
-
-        <div class="card">
-            🇦🇺
-            <h3>Sydney</h3>
-            <p id="clock-sydney">Loading...</p>
-        </div>
     </div>
-    </div>
+
 </section>
+<!-- LEARNING CENTRE -->
+<section class="page" id="learning">
 
-<section class="page" id="learn">
-    <h2 class="page-title">📚 Learning Centre</h2>
-    <p class="page-description">Discover new knowledge and improve your skills.</p>
+    <div class="page-header">
+        <h2>📚 Learning Centre</h2>
+        <p>Learn new skills and expand your knowledge.</p>
+    </div>
+
     <div class="tool-panel">
-        <h3>Personal AI Tutor</h3>
-        <p>Ask SMART-AI to teach you a subject.</p>
-        <button class="primary-btn" onclick="openChatWith('Act as my tutor and teach me a subject.')">
-            Start Learning
+
+        <div class="studio-icon">🎓</div>
+
+        <h3>Your Personal Learning Assistant</h3>
+
+        <p>Choose a subject or ask SMART to teach you something.</p>
+
+        <div class="learning-grid">
+
+            <button onclick="openChatWith('Teach me Mathematics step by step.')">
+                📐 Mathematics
+            </button>
+
+            <button onclick="openChatWith('Teach me English language.')">
+                📖 English
+            </button>
+
+            <button onclick="openChatWith('Teach me Physics.')">
+                ⚡ Physics
+            </button>
+
+            <button onclick="openChatWith('Teach me Chemistry.')">
+                🧪 Chemistry
+            </button>
+
+            <button onclick="openChatWith('Teach me computer science.')">
+                💻 Computer Science
+            </button>
+
+            <button onclick="openChatWith('Teach me cybersecurity fundamentals safely.')">
+                🔐 Cybersecurity
+            </button>
+
+        </div>
+
+        <textarea
+            id="learningPrompt"
+            placeholder="What would you like to learn today?"
+            rows="4"
+        ></textarea>
+
+        <button onclick="openChatWith('Teach me: ')">
+            Start Learning →
         </button>
+
     </div>
+
 </section>
+<!-- PREMIUM MEMBERSHIP -->
+<section class="page" id="premium">
 
-</div>
+    <div class="page-header">
+        <h2>👑 SMART-AI Premium</h2>
+        <p>Discover the next level of artificial intelligence.</p>
+    </div>
 
-<footer class="footer">
-    SMART-AI 2.0 · Building a smarter generation.
-</footer>
+    <div class="premium-hero">
 
-</main>
-</div>
+        <div class="studio-icon">👑</div>
 
-<script>
-function showPage(id, button) {
-    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
-    document.getElementById(id)?.classList.add("active");
+        <h2>SMART-AI PREMIUM</h2>
 
-    document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
-    if (button) button.classList.add("active");
+        <p>Advanced intelligence. Greater possibilities.</p>
 
-    document.getElementById("topTitle").textContent = id.toUpperCase();
+        <span class="premium-badge">PLANNED MEMBERSHIP</span>
+
+    </div>
+
+    <div class="premium-grid">
+
+        <div class="premium-feature">
+            <span>🧠</span>
+            <h3>Advanced AI</h3>
+            <p>More advanced AI assistance and productivity tools.</p>
+        </div>
+
+        <div class="premium-feature">
+            <span>💼</span>
+            <h3>Business Automation</h3>
+            <p>Tools for business workflows and productivity.</p>
+        </div>
+
+        <div class="premium-feature">
+            <span>🔐</span>
+            <h3>Cybersecurity Learning</h3>
+            <p>Advanced defensive security education and practice.</p>
+        </div>
+
+        <div class="premium-feature">
+            <span>💻</span>
+            <h3>Advanced Coding</h3>
+            <p>More powerful software development assistance.</p>
+        </div>
+
+        <div class="premium-feature">
+            <span>🔬</span>
+            <h3>Advanced Research</h3>
+            <p>Deeper research and analysis capabilities.</p>
+        </div>
+
+        <div class="premium-feature">
+            <span>🎬</span>
+            <h3>Motion Studio</h3>
+            <p>Planned image-to-video technology.</p>
+        </div>
+
+    </div>
+
+    <div class="motion-panel">
+
+        <h2>🎬 Motion Studio</h2>
+
+        <p>
+            The planned feature will allow eligible adult members
+            to upload an image and describe a video scene.
+        </p>
+
+        <div class="feature-note">
+            Adults-only feature (18+). Not currently available.
+            Requires verified age eligibility, appropriate consent
+            safeguards and a connected video-generation service.
+        </div>
+
+        <button disabled>
+            Motion Studio — Coming Soon
+        </button>
+
+    </div>
+
+</section>
+<style>
+
+/* MAIN APPLICATION */
+
+.app {
+    display: flex;
+    min-height: 100vh;
 }
 
-function comingSoon(feature) {
-    alert(feature + " will be connected in a future development stage.");
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
 }
 
-function openChatWith(prompt) {
-    showPage("chat");
-    document.getElementById("userInput").value = prompt;
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: white;
 }
 
-function newChat() {
-    document.getElementById("messages").innerHTML =
-        '<div class="message bot">Smart-AI: Welcome! What would you like to explore today?</div>';
-    showPage("chat");
+.logo span {
+    color: var(--blue);
 }
 
-const timeZones = {
-    "lagos": "Africa/Lagos",
-    "nigeria": "Africa/Lagos",
-    "ibadan": "Africa/Lagos",
-    "abuja": "Africa/Lagos",
-    "london": "Europe/London",
-    "new york": "America/New_York",
-    "tokyo": "Asia/Tokyo",
-    "japan": "Asia/Tokyo",
-    "dubai": "Asia/Dubai",
-    "india": "Asia/Kolkata",
-    "paris": "Europe/Paris",
-    "berlin": "Europe/Berlin",
-    "sydney": "Australia/Sydney",
-    "accra": "Africa/Accra",
-    "nairobi": "Africa/Nairobi",
-    "cairo": "Africa/Cairo",
-    "singapore": "Asia/Singapore",
-    "los angeles": "America/Los_Angeles",
-    "toronto": "America/Toronto",
-    "vancouver": "America/Vancouver",
-    "chicago": "America/Chicago",
-    "houston": "America/Chicago",
-    "miami": "America/New_York",
-    "seoul": "Asia/Seoul",
-    "beijing": "Asia/Shanghai",
-    "shanghai": "Asia/Shanghai",
-    "hong kong": "Asia/Hong_Kong",
-    "bangkok": "Asia/Bangkok",
-    "jakarta": "Asia/Jakarta",
-    "istanbul": "Europe/Istanbul",
-    "moscow": "Europe/Moscow",
-    "rome": "Europe/Rome",
-    "madrid": "Europe/Madrid",
-    "amsterdam": "Europe/Amsterdam",
-    "zurich": "Europe/Zurich",
-    "lisbon": "Europe/Lisbon",
-    "johannesburg": "Africa/Johannesburg",
-    "kampala": "Africa/Kampala",
-    "dar es salaam": "Africa/Dar_es_Salaam",
-    "perth": "Australia/Perth",
-    "melbourne": "Australia/Melbourne",
-    "auckland": "Pacific/Auckland",
-    "honolulu": "Pacific/Honolulu"
-};
+.subtitle {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin: 8px 0 25px;
+}
 
-async function checkWorldTime() {
-    const city = document.getElementById("cityInput").value.trim();
-    const result = document.getElementById("worldResult");
+.navigation {
+    display: grid;
+    gap: 7px;
+}
 
-    if (!city) {
-        result.textContent = "Please enter a city or country.";
-        return;
-    }
+.navigation button,
+.new-chat {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    padding: 12px;
+    text-align: left;
+    border-radius: 9px;
+}
 
-    result.textContent = "🌍 Searching worldwide...";
+.navigation button:hover,
+.new-chat:hover {
+    background: var(--panel2);
+    color: white;
+}
 
-    try {
-        async function searchCity(name) {
-            const response = await fetch(
-                "https://geocoding-api.open-meteo.com/v1/search?name=" +
-                encodeURIComponent(name) +
-                "&count=10&language=en&format=json"
-            );
+.new-chat {
+    background: var(--blue);
+    color: white;
+    margin-bottom: 20px;
+}
 
-            if (!response.ok) return null;
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    font-size: 10px;
+    color: var(--muted);
+}
 
-            const data = await response.json();
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 6px;
+}
 
-            return data.results?.find(place => place.timezone) || null;
-        }
+/* MAIN CONTENT */
 
-        let location = await searchCity(city);
-        let countryName = "";
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
 
-        // If no city is found, try searching for a country.
-        if (!location) {
-            const countryResponse = await fetch(
-                "https://restcountries.com/v3.1/name/" +
-                encodeURIComponent(city) +
-                "?fullText=true&fields=name,capital"
-            );
+.topbar {
+    height: 65px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--sidebar);
+    border-bottom: 1px solid var(--border);
+}
 
-            if (countryResponse.ok) {
-                const countries = await countryResponse.json();
-                const country = countries[0];
+.topbar-title {
+    font-weight: bold;
+}
 
-                if (country?.capital?.length) {
-                    countryName = country.name.common;
-                    location = await searchCity(country.capital[0]);
-                }
-            }
-        }
+.system-status {
+    color: var(--green);
+    font-size: 11px;
+}
 
-        if (!location) {
-            result.textContent =
-                "Location not found. Try a city or country name.";
-            return;
-        }
+.menu-button {
+    display: none;
+    background: var(--panel2);
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+}
 
-        const now = new Date();
+.content-area {
+    padding: 30px;
+    max-width: 1500px;
+    margin: auto;
+}
 
-        result.textContent =
-            "🌍 " + location.name +
-            (countryName ? ", " + countryName : "") +
-            "\n🕒 " + new Intl.DateTimeFormat("en-GB", {
-                timeZone: location.timezone,
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: true
-            }).format(now) +
-            "\n📅 " + new Intl.DateTimeFormat("en-GB", {
-                timeZone: location.timezone,
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            }).format(now) +
-            "\n🌐 Time zone: " + location.timezone;
-
-    } catch (error) {
-        result.textContent =
-            "Unable to search. Please check your internet connection.";
-    }
-                    }
-    
-const worldClockCities = [
-    { id: "clock-lagos", zone: "Africa/Lagos" },
-    { id: "clock-london", zone: "Europe/London" },
-    { id: "clock-newyork", zone: "America/New_York" },
-    { id: "clock-tokyo", zone: "Asia/Tokyo" },
-    { id: "clock-dubai", zone: "Asia/Dubai" },
-    { id: "clock-sydney", zone: "Australia/Sydney" }
-];
-
-function updateWorldClocks() {
-    const now = new Date();
-
-    worldClockCities.forEach(city => {
-        const display = document.getElementById(city.id);
-
-        if (display) {
-            display.textContent = new Intl.DateTimeFormat("en-GB", {
-                timeZone: city.zone,
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: true
-            }).format(now);
-        }
-    });
-}}
+/* HERO */
 
 .hero {
-    text-align: center;
-    margin: 45px 0 35px;
+    background: linear-gradient(135deg, #142c50, #34205e);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 45px 30px;
+    margin-bottom: 35px;
 }
 
-.icon {
-    width: 65px;
-    height: 65px;
+.hero h1 {
+    font-size: 34px;
+    margin: 18px 0;
+    max-width: 650px;
+}
+
+.hero p,
+.page-header p,
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.hero button,
+.tool-panel button:not(:disabled),
+.premium-hero button {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 20px;
+    margin-top: 20px;
+}
+
+.hero-badge,
+.premium-badge {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9bcaff;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid,
+.premium-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.dashboard-card,
+.premium-feature,
+.tool-panel,
+.clock-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.dashboard-card {
+    cursor: pointer;
+    transition: .2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+}
+
+.dashboard-card span,
+.premium-feature span {
+    font-size: 27px;
+}
+
+.dashboard-card h3,
+.premium-feature h3 {
+    margin: 15px 0 8px;
+}
+
+.dashboard-card p,
+.premium-feature p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* PAGE HEADERS */
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+/* TOOL PANELS */
+
+.tool-panel {
+    margin-bottom: 22px;
+}
+
+.tool-panel h3 {
+    margin-bottom: 12px;
+}
+
+.tool-panel p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.studio-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+textarea,
+input {
+    width: 100%;
+    background: #080f1d;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: white;
+    padding: 14px;
+    outline: none;
+    resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+    border-color: var(--blue);
+}
+
+textarea {
+    margin-top: 12px;
+}
+
+.tool-panel button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    background: #34445c;
+    color: white;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 9px;
+    margin-top: 15px;
+}
+
+.feature-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+/* CHAT */
+
+.chat-container {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.chat-heading {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.chat-heading p,
+.chat-disclaimer {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.chat-messages {
+    padding: 20px;
+    min-height: 300px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.ai-message {
+    background: var(--panel2);
+}
+
+.user-message {
+    background: #18365b;
+    margin-left: 25px;
+}
+
+.message p {
+    margin-top: 7px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+}
+
+.chat-input-area textarea {
+    margin: 0;
+}
+
+.chat-input-area button {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.chat-disclaimer {
+    padding: 0 15px 15px;
+}
+
+/* WORLD CLOCK */
+
+.world-search {
+    display: flex;
+    gap: 10px;
+}
+
+.world-search button {
+    margin-top: 0;
+}
+
+#worldSearchResult {
+    margin-top: 15px;
+    color: var(--green);
+}
+
+.clock-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.clock-time {
+    color: var(--blue);
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.clock-card p,
+.clock-card small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* LEARNING */
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.learning-grid button {
+    margin: 0 !important;
+}
+
+/* PREMIUM */
+
+.premium-hero {
+    background: linear-gradient(135deg, #30204e, #142c50);
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.premium-hero h2 {
+    margin: 15px 0;
+}
+
+.premium-feature {
+    border-color: rgba(128,85,255,.3);
+}
+
+.motion-panel {
+    background: var(--panel);
+    border: 1px solid rgba(128,85,255,.4);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.motion-panel h2 {
+    margin-bottom: 15px;
+}
+
+.motion-panel p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        position: fixed;
+        left: -270px;
+        top: 0;
+        bottom: 0;
+        z-index: 1000;
+        transition: .3s;
+        overflow-y: auto;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .dashboard-grid,
+    .premium-grid,
+    .clock-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-area {
+        padding: 18px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .dashboard-grid,
+    .premium-grid,
+    .clock-grid,
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 30px 20px;
+    }
+
+    .chat-input-area {
+        flex-direction: column;
+    }
+
+    .world-search {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+<script>
+
+/* ==========================
+   SMART-AI 2.0 ENGINE
+========================== */
 
 
-updateWorldClocks();
-setInterval(updateWorldClocks, 1000);
+/* PAGE NAVIGATION */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    document.querySelector(".sidebar").classList.remove("open");
+
+    window.scrollTo(0, 0);
+}
+
+
+/* MOBILE SIDEBAR */
+
+function toggleSidebar() {
+
+    document.querySelector(".sidebar").classList.toggle("open");
+
+}
+
+
+/* AI CHAT */
+
+function addMessage(sender, message, className) {
+
+    const container = document.getElementById("chatMessages");
+
+    const box = document.createElement("div");
+    box.className = "message " + className;
+
+    const title = document.createElement("strong");
+    title.textContent = sender;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = message;
+
+    box.appendChild(title);
+    box.appendChild(paragraph);
+
+    container.appendChild(box);
+
+    container.scrollTop = container.scrollHeight;
+
+}
+
+
+function newChat() {
+
+    const container = document.getElementById("chatMessages");
+
+    container.innerHTML = "";
+
+    addMessage(
+        "SMART AI",
+        "Hello! What would you like to explore today?",
+        "ai-message"
+    );
+
+    showPage("chat");
+
+}
+
+
+function openChatWith(prompt) {
+
+    showPage("chat");
+
+    const input = document.getElementById("chatInput");
+
+    input.value = prompt;
+
+    input.focus();
+
+}
+
+
 async function sendMessage() {
-    const input = document.getElementById("userInput");
-    const messages = document.getElementById("messages");
+
+    const input = document.getElementById("chatInput");
     const button = document.getElementById("sendButton");
-    const text = input.value.trim();
 
-    if (!text || button.disabled) return;
+    const message = input.value.trim();
 
-    const userMessage = document.createElement("div");
-    userMessage.className = "message user";
-    userMessage.textContent = text;
-    messages.appendChild(userMessage);
+    if (!message || button.disabled) return;
+
+    addMessage("YOU", message, "user-message");
 
     input.value = "";
-    button.disabled = true;
 
-    const botMessage = document.createElement("div");
-    botMessage.className = "message bot";
-    botMessage.textContent = "Smart-AI: Thinking...";
-    messages.appendChild(botMessage);
+    button.disabled = true;
+    button.textContent = "Thinking...";
 
     try {
+
         const response = await fetch("/api/chat", {
+
             method: "POST",
-            headers: {"Content-Type":"application/json"},
-            body: JSON.stringify({message:text})
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
         });
 
         if (!response.ok) {
-            const data = await response.json();
-            throw new Error(data.error || "Request failed");
+            throw new Error("AI service unavailable");
         }
 
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
+        const data = await response.json();
 
-        let buffer = "";
-        let reply = "";
-
-        function processEvent(event) {
-            for (const line of event.split(/\r?\n/)) {
-                if (!line.startsWith("data:")) continue;
-
-                const json = line.slice(5).trim();
-                if (!json || json === "[DONE]") continue;
-
-                try {
-                    const data = JSON.parse(json);
-                    const parts = data.candidates?.[0]?.content?.parts || [];
-
-                    for (const part of parts) {
-                        if (part.text) {
-                            reply += part.text;
-                            botMessage.textContent = "Smart-AI: " + reply;
-                        }
-                    }
-                } catch (error) {
-                    console.log(error);
-                }
-            }
-        }
-
-        while (true) {
-            const {value, done} = await reader.read();
-            if (done) break;
-
-            buffer += decoder.decode(value, {stream:true});
-            const events = buffer.split(/\r?\n\r?\n/);
-            buffer = events.pop();
-
-            events.forEach(processEvent);
-            messages.scrollTop = messages.scrollHeight;
-        }
-
-        buffer += decoder.decode();
-        if (buffer.trim()) processEvent(buffer);
+        const reply = data.reply || data.response;
 
         if (!reply) {
-            botMessage.textContent = "Smart-AI: No readable response received.";
+            throw new Error("No response received");
         }
 
+        addMessage("SMART AI", reply, "ai-message");
+
     } catch (error) {
-        botMessage.textContent = "Smart-AI: " + error.message;
+
+        addMessage(
+            "SMART AI",
+            "Sorry, I couldn't connect to the AI service. Please try again.",
+            "ai-message"
+        );
+
+        console.error(error);
+
     } finally {
+
         button.disabled = false;
-        messages.scrollTop = messages.scrollHeight;
+        button.textContent = "Send ➤";
+
         input.focus();
+
     }
+
 }
 
-document.getElementById("userInput").addEventListener("keydown", function(event) {
+
+/* SEND CHAT WITH ENTER */
+
+document.getElementById("chatInput").addEventListener("keydown", function(event) {
+
     if (event.key === "Enter" && !event.shiftKey) {
+
         event.preventDefault();
+
         sendMessage();
+
     }
+
 });
+
+
+/* ==========================
+   WORLD INTELLIGENCE
+========================== */
+
+
+const worldClockCities = [
+
+    {
+        id: "lagos",
+        zone: "Africa/Lagos"
+    },
+
+    {
+        id: "london",
+        zone: "Europe/London"
+    },
+
+    {
+        id: "newyork",
+        zone: "America/New_York"
+    },
+
+    {
+        id: "tokyo",
+        zone: "Asia/Tokyo"
+    },
+
+    {
+        id: "dubai",
+        zone: "Asia/Dubai"
+    },
+
+    {
+        id: "sydney",
+        zone: "Australia/Sydney"
+    }
+
+];
+
+
+function updateWorldClocks() {
+
+    worldClockCities.forEach(city => {
+
+        const timeElement = document.getElementById("clock-" + city.id);
+
+        const dateElement = document.getElementById("date-" + city.id);
+
+        if (!timeElement || !dateElement) return;
+
+        try {
+
+            const now = new Date();
+
+            timeElement.textContent =
+                new Intl.DateTimeFormat("en-GB", {
+
+                    timeZone: city.zone,
+
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+
+                    hour12: false
+
+                }).format(now);
+
+
+            dateElement.textContent =
+                new Intl.DateTimeFormat("en-GB", {
+
+                    timeZone: city.zone,
+
+                    weekday: "short",
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+
+                }).format(now);
+
+        } catch (error) {
+
+            timeElement.textContent = "Unavailable";
+
+        }
+
+    });
+
+}
+
+
+setInterval(updateWorldClocks, 1000);
+
+updateWorldClocks();
+
+
+/* SEARCH INTERNATIONAL CITIES */
+
+let searchedWorldZone = null;
+
+function updateSearchClock() {
+
+    if (!searchedWorldZone) return;
+
+    const result = document.getElementById("worldSearchResult");
+
+    try {
+
+        const now = new Date();
+
+        const time = new Intl.DateTimeFormat("en-GB", {
+
+            timeZone: searchedWorldZone,
+
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+
+            hour12: false
+
+        }).format(now);
+
+        const date = new Intl.DateTimeFormat("en-GB", {
+
+            timeZone: searchedWorldZone,
+
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+
+        }).format(now);
+
+        result.textContent =
+            "🕒 " + time +
+            " | 📅 " + date +
+            " | 🌐 " + searchedWorldZone;
+
+    } catch (error) {
+
+        result.textContent = "Unable to display this location's time.";
+
+    }
+
+}
+
+
+async function searchWorldCity() {
+
+    const input = document.getElementById("cityInput");
+
+    const result = document.getElementById("worldSearchResult");
+
+    const city = input.value.trim();
+
+    if (!city) {
+
+        result.textContent = "Please enter a city name.";
+
+        return;
+
+    }
+
+    result.textContent = "Searching worldwide...";
+
+    searchedWorldZone = null;
+
+    try {
+
+        const url =
+            "https://geocoding-api.open-meteo.com/v1/search?name=" +
+            encodeURIComponent(city) +
+            "&count=5&language=en&format=json";
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Search unavailable");
+        }
+
+        const data = await response.json();
+
+        if (!data.results || data.results.length === 0) {
+
+            result.textContent = "Location not found. Try another city.";
+
+            return;
+
+        }
+
+        const location = data.results[0];
+
+        if (!location.timezone) {
+
+            result.textContent = "Time zone unavailable for this location.";
+
+            return;
+
+        }
+
+        searchedWorldZone = location.timezone;
+
+        result.textContent =
+            location.name +
+            (location.country ? ", " + location.country : "") +
+            " — " + searchedWorldZone;
+
+        updateSearchClock();
+
+    } catch (error) {
+
+        result.textContent =
+            "Unable to search right now. Check your internet connection.";
+
+        console.error(error);
+
+    }
+
+}
+
+
+/* PRESS ENTER TO SEARCH CITY */
+
+document.getElementById("cityInput").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        searchWorldCity();
+
+    }
+
+});
+
+
+console.log("SMART-AI 2.0 Engine Started");
+
 </script>
+
+
+<!-- CLOSE APPLICATION -->
+
+        </div>
+
+    </main>
+
+</div>
 
 </body>
 </html>
